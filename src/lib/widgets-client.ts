@@ -9,6 +9,11 @@ import type { Widget } from "./widgets";
 // JSON" and commit it to data/widgets.json.
 
 const STORAGE_KEY = "wbpl-widgets";
+// "Safe mode" kill switch. Snippets are injected as raw HTML, so a third-party
+// embed's stylesheet lands in the page unlayered and outranks every Tailwind
+// utility — enough to repaint the header and body text. This flag lets a visitor
+// switch every embed off for their own browser and get the site back.
+const DISABLED_KEY = "wbpl-widgets-disabled";
 // Fires on same-tab saves; the native "storage" event covers other tabs.
 const CHANGE_EVENT = "wbpl-widgets-changed";
 
@@ -56,11 +61,45 @@ export function hasLocalWidgets(): boolean {
   return window.localStorage.getItem(STORAGE_KEY) != null;
 }
 
+// Safe mode: when on, WidgetInjector injects nothing at all.
+export function areWidgetsDisabled(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(DISABLED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function setWidgetsDisabled(disabled: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (disabled) window.localStorage.setItem(DISABLED_KEY, "1");
+    else window.localStorage.removeItem(DISABLED_KEY);
+  } catch {
+    /* storage unavailable — nothing to persist */
+  }
+  window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
+}
+
+// Full reset: drop the local override *and* leave safe mode, back to the
+// published data/widgets.json.
+export function resetWidgetOverrides(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(DISABLED_KEY);
+  } catch {
+    /* storage unavailable — nothing to clear */
+  }
+  window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
+}
+
 // Calls `cb` whenever the local override changes (this tab or another tab).
 export function subscribeLocalWidgets(cb: () => void): () => void {
   if (typeof window === "undefined") return () => {};
   const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) cb();
+    if (e.key === STORAGE_KEY || e.key === DISABLED_KEY) cb();
   };
   window.addEventListener(CHANGE_EVENT, cb);
   window.addEventListener("storage", onStorage);

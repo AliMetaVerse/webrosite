@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react";
 import type { Widget } from "@/lib/widgets";
-import { loadLocalWidgets, subscribeLocalWidgets } from "@/lib/widgets-client";
+import {
+  areWidgetsDisabled,
+  loadLocalWidgets,
+  setWidgetsDisabled,
+  subscribeLocalWidgets,
+} from "@/lib/widgets-client";
 
 // Injects each enabled snippet's raw HTML + scripts into the page.
 //
@@ -16,15 +21,28 @@ import { loadLocalWidgets, subscribeLocalWidgets } from "@/lib/widgets-client";
 // a freshly-created one, which the browser does execute.
 export function WidgetInjector({ widgets }: { widgets: Widget[] }) {
   const [active, setActive] = useState<Widget[]>(widgets);
+  const [disabled, setDisabled] = useState(false);
 
   // Prefer the local override (if any), and stay in sync with live saves.
   useEffect(() => {
-    const sync = () => setActive(loadLocalWidgets() ?? widgets);
+    // URL escape hatch. A snippet whose stylesheet repaints the site can leave
+    // the footer reset unreadable, so ?embeds=off turns safe mode on before
+    // anything is injected (and ?embeds=on turns it back off).
+    const flag = new URLSearchParams(window.location.search).get("embeds");
+    if (flag === "off") setWidgetsDisabled(true);
+    else if (flag === "on") setWidgetsDisabled(false);
+
+    const sync = () => {
+      setActive(loadLocalWidgets() ?? widgets);
+      setDisabled(areWidgetsDisabled());
+    };
     sync();
     return subscribeLocalWidgets(sync);
   }, [widgets]);
 
   useEffect(() => {
+    if (disabled) return;
+
     const wrappers: HTMLElement[] = [];
 
     for (const w of active) {
@@ -52,7 +70,7 @@ export function WidgetInjector({ widgets }: { widgets: Widget[] }) {
       wrappers.forEach((el) => el.remove());
     };
     // Re-run whenever the active snippet set changes (build-time or local save).
-  }, [active]);
+  }, [active, disabled]);
 
   return null;
 }

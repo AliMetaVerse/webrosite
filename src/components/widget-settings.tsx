@@ -138,6 +138,11 @@ export function WidgetSettings({
                   them live in this browser, or copy the config to publish for
                   everyone.
                 </p>
+                <p className="mt-1 text-xs text-ink-400">
+                  A snippet&apos;s own CSS can override this site&apos;s styling.
+                  If the page looks wrong, use <strong>Reset embeds</strong> in
+                  the footer — or open <code>?embeds=off</code>.
+                </p>
               </div>
               <button
                 type="button"

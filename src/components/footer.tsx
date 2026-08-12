@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./logo";
 import { LinkedInIcon } from "./icons";
+import { EmbedReset } from "./embed-reset";
 
 const columns = [
   {
@@ -106,6 +107,9 @@ export function Footer() {
             </Link>
           </div>
         </div>
+
+        {/* Escape hatch for embed snippets that repaint the site's styling. */}
+        <EmbedReset />
       </div>
     </footer>
   );
