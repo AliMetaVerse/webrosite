@@ -1,14 +1,21 @@
 // Starts the Next.js dev server and opens the default browser once it's ready.
 import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
 import process from "node:process";
 
-const npxCmd = process.platform === "win32" ? "next.cmd" : "next";
+// Run Next's CLI entry with this same Node binary. Going through `next.cmd`
+// needs `shell: true` on Windows, and passing an args array to a shell is what
+// triggers Node's DEP0190 warning (the args are concatenated, not escaped).
+const nextBin = createRequire(import.meta.url).resolve("next/dist/bin/next");
 
-const child = spawn(npxCmd, ["dev", ...process.argv.slice(2)], {
-  cwd: process.cwd(),
-  stdio: ["inherit", "pipe", "inherit"],
-  shell: process.platform === "win32",
-});
+const child = spawn(
+  process.execPath,
+  [nextBin, "dev", ...process.argv.slice(2)],
+  {
+    cwd: process.cwd(),
+    stdio: ["inherit", "pipe", "inherit"],
+  },
+);
 
 let opened = false;
 

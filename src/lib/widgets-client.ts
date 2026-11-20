@@ -1,6 +1,7 @@
 "use client";
 
 import type { Widget } from "./widgets";
+import { normalizeWidgets as normalize } from "./widget-slots";
 
 // A browser-local override of the build-time data/widgets.json. Because the
 // site is a static GitHub Pages export, there is no server to persist edits to.
@@ -16,19 +17,6 @@ const STORAGE_KEY = "wbpl-widgets";
 const DISABLED_KEY = "wbpl-widgets-disabled";
 // Fires on same-tab saves; the native "storage" event covers other tabs.
 const CHANGE_EVENT = "wbpl-widgets-changed";
-
-function normalize(value: unknown): Widget[] {
-  if (!Array.isArray(value)) return [];
-  return value
-    .filter((w): w is Record<string, unknown> => !!w && typeof w === "object")
-    .map((w) => ({
-      id: String(w.id ?? ""),
-      name: String(w.name ?? ""),
-      code: String(w.code ?? ""),
-      enabled: Boolean(w.enabled),
-    }))
-    .filter((w) => w.id);
-}
 
 // Returns the locally-saved snippets, or null when this browser has none saved
 // (callers fall back to the build-time list in that case).

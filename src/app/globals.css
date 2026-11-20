@@ -451,3 +451,14 @@
     border-radius: 0;
   }
 }
+
+/* "Show scrollbar" off in the popup & embed settings: WidgetInjector puts this
+   class on everything the snippet adds to the page. Content still scrolls. */
+.wbpl-no-scrollbar,
+.wbpl-no-scrollbar * {
+  scrollbar-width: none;
+}
+.wbpl-no-scrollbar::-webkit-scrollbar,
+.wbpl-no-scrollbar *::-webkit-scrollbar {
+  display: none;
+}
