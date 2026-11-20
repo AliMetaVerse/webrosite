@@ -1,13 +1,11 @@
+"use client";
+
 import { Button, ArrowRightIcon } from "../ui";
 import { CheckIcon } from "../icons";
-
-const points = [
-  "Free, no-obligation demo",
-  "Set up in days, not months",
-  "Local support in your language",
-];
+import { useI18n } from "@/lib/i18n";
 
 export function CTA() {
+  const { t } = useI18n();
   return (
     <section className="bg-surface py-20 lg:py-28">
       <div className="container-x">
@@ -19,11 +17,10 @@ export function CTA() {
           />
           <div className="relative mx-auto max-w-2xl">
             <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              Ready to create experiences that matter?
+              {t.cta.title}
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-white/85 text-pretty">
-              See how Webropol can help you listen, understand and act — book a
-              personalised demo with our team today.
+              {t.cta.body}
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Button
@@ -31,18 +28,18 @@ export function CTA() {
                 variant="white"
                 className="px-6 py-3 text-base"
               >
-                Book a demo
+                {t.cta.demo}
                 <ArrowRightIcon className="text-base" />
               </Button>
               <Button
                 href="#login"
                 className="bg-white/10 px-6 py-3 text-base text-white ring-1 ring-inset ring-white/30 hover:bg-white/20"
               >
-                Login to Webropol
+                {t.cta.login}
               </Button>
             </div>
             <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2">
-              {points.map((p) => (
+              {t.cta.points.map((p) => (
                 <li
                   key={p}
                   className="inline-flex items-center gap-2 text-sm font-medium text-white/90"

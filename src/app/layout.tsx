@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { WidgetInjector } from "@/components/widget-injector";
 import { readWidgets } from "@/lib/widgets";
 import { themeBootScript } from "@/components/theme";
+import { LangSync } from "@/lib/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -60,6 +61,7 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-surface text-fg">
+        <LangSync />
         <Navbar initialWidgets={widgets} />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -7,23 +7,18 @@ import { Button } from "./ui";
 import { CloseIcon, GlobeIcon, MenuIcon } from "./icons";
 import { WidgetSettings } from "./widget-settings";
 import { ThemeSwitcher } from "./theme-switcher";
+import { LANGUAGES, useI18n } from "@/lib/i18n";
 import type { Widget } from "@/lib/widgets";
 
-const navLinks = [
-  { label: "Platform", href: "#platform" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Why Webropol", href: "#why" },
-  { label: "Customers", href: "#customers" },
-  { label: "Contact", href: "#contact" },
-];
 
-const languages = ["Suomi", "Svenska", "English", "Deutsch", "International"];
 
 export function Navbar({
   initialWidgets = [],
 }: {
   initialWidgets?: Widget[];
 }) {
+  const { lang, setLang, t } = useI18n();
+  const navLinks = t.nav.links;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -50,7 +45,7 @@ export function Navbar({
       }`}
     >
       <nav className="container-x flex h-18 items-center justify-between py-3">
-        <Link href="/" aria-label="Webropol home" className="shrink-0">
+        <Link href="/" aria-label={t.nav.home} className="shrink-0">
           <Logo />
         </Link>
 
@@ -70,19 +65,27 @@ export function Navbar({
           <ThemeSwitcher />
           <WidgetSettings initialWidgets={initialWidgets} />
           <div className="group relative">
-            <button className="inline-flex items-center gap-1.5 rounded-btn px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-panel hover:text-fg">
+            <button
+              type="button"
+              aria-label={t.nav.language}
+              className="inline-flex items-center gap-1.5 rounded-btn px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-panel hover:text-fg"
+            >
               <GlobeIcon className="text-base" />
-              EN
+              {lang.toUpperCase()}
             </button>
-            <div className="invisible absolute right-0 top-full w-40 translate-y-1 rounded-card border border-line bg-card p-1.5 opacity-0 shadow-card transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-              {languages.map((lang) => (
-                <Link
-                  key={lang}
-                  href="#"
-                  className="block rounded-btn px-3 py-2 text-sm text-muted hover:bg-panel hover:text-brand-text"
+            <div className="invisible absolute right-0 top-full w-40 translate-y-1 rounded-card border border-line bg-card p-1.5 opacity-0 shadow-card transition-all group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+              {LANGUAGES.map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => setLang(l.id)}
+                  aria-current={l.id === lang}
+                  className={`block w-full rounded-btn px-3 py-2 text-left text-sm hover:bg-panel hover:text-brand-text ${
+                    l.id === lang ? "font-semibold text-fg" : "text-muted"
+                  }`}
                 >
-                  {lang}
-                </Link>
+                  {l.name}
+                </button>
               ))}
             </div>
           </div>
@@ -90,7 +93,7 @@ export function Navbar({
             href="#login"
             className="text-sm font-semibold text-fg transition-colors hover:text-brand-text"
           >
-            Login
+            {t.nav.login}
           </Link>
           <Button href="#contact">Book a demo</Button>
         </div>
@@ -101,7 +104,7 @@ export function Navbar({
           <button
             className="inline-flex items-center justify-center rounded-btn p-2 text-fg"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
           >
             {open ? (
@@ -146,28 +149,36 @@ export function Navbar({
 
           <div className="mt-6">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-faint">
-              Design theme
+              {t.nav.designTheme}
             </p>
             <ThemeSwitcher variant="inline" />
           </div>
 
           <div className="mt-6 flex flex-col gap-3">
             <Button href="#contact" onClick={() => setOpen(false)}>
-              Book a demo
+              {t.nav.demo}
             </Button>
             <Button
               variant="secondary"
               href="#login"
               onClick={() => setOpen(false)}
             >
-              Login
+              {t.nav.login}
             </Button>
           </div>
           <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-faint">
-            {languages.map((lang) => (
-              <Link key={lang} href="#" className="hover:text-brand-text">
-                {lang}
-              </Link>
+            {LANGUAGES.map((l) => (
+              <button
+                key={l.id}
+                type="button"
+                onClick={() => setLang(l.id)}
+                aria-current={l.id === lang}
+                className={`hover:text-brand-text ${
+                  l.id === lang ? "font-semibold text-fg" : ""
+                }`}
+              >
+                {l.name}
+              </button>
             ))}
           </div>
         </div>

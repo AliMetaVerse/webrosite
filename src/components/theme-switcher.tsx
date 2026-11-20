@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { THEMES, useTheme, type ThemeId } from "./theme";
 import { CheckIcon, PaletteIcon } from "./icons";
+import { useI18n } from "@/lib/i18n";
 
 /**
  * Top-bar control for switching the site's design direction.
@@ -15,6 +16,7 @@ export function ThemeSwitcher({
   variant?: "menu" | "inline";
 }) {
   const { theme, setTheme } = useTheme();
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -56,12 +58,12 @@ export function ThemeSwitcher({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Change design theme"
-        title="Change design theme"
+        aria-label={t.theme.change}
+        title={t.theme.change}
         className="inline-flex items-center gap-2 rounded-btn px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-panel hover:text-fg"
       >
         <PaletteIcon className="text-base" />
-        <span className="hidden xl:inline">Theme</span>
+        <span className="hidden xl:inline">{t.theme.label}</span>
       </button>
 
       {open ? (
@@ -70,7 +72,7 @@ export function ThemeSwitcher({
           className="absolute right-0 top-full z-50 mt-2 w-72 rounded-card border border-line bg-card p-2 shadow-card"
         >
           <p className="px-3 pb-2 pt-1.5 text-xs font-semibold uppercase tracking-wider text-faint">
-            Design direction
+            {t.theme.direction}
           </p>
           {THEMES.map((t) => (
             <ThemeRow
@@ -98,6 +100,7 @@ function ThemeRow({
   active: boolean;
   onSelect: () => void;
 }) {
+  const { t: tr } = useI18n();
   return (
     <button
       type="button"
@@ -121,8 +124,8 @@ function ThemeRow({
         ))}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold text-fg">{t.name}</span>
-        <span className="block text-xs text-faint">{t.hint}</span>
+        <span className="block text-sm font-semibold text-fg">{tr.theme.names[t.id].name}</span>
+        <span className="block text-xs text-faint">{tr.theme.names[t.id].hint}</span>
       </span>
       {active ? (
         <CheckIcon className="text-base text-brand-text" />

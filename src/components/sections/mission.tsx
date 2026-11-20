@@ -1,4 +1,9 @@
+"use client";
+
+import { useI18n } from "@/lib/i18n";
+
 export function Mission() {
+  const { t } = useI18n();
   return (
     <section className="brand-surface relative overflow-hidden py-20 lg:py-28">
       <div
@@ -12,17 +17,13 @@ export function Mission() {
       <div className="container-x relative">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-white/70">
-            Our mission
+            {t.mission.eyebrow}
           </p>
           <p className="mt-6 text-2xl font-medium leading-snug tracking-tight text-balance sm:text-3xl lg:text-4xl">
-            We are more than just a Survey and Reporting platform — we are your
-            partners in creating customer and employee experiences that truly
-            matter.
+            {t.mission.headline}
           </p>
           <p className="mt-8 text-base leading-relaxed text-white/75">
-            We help you collect data and transform it into actionable insights
-            for developing the experiences of your employees and customers
-            alike.
+            {t.mission.body}
           </p>
         </div>
       </div>

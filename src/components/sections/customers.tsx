@@ -1,40 +1,20 @@
-import { SectionHeading } from "../ui";
+"use client";
 
-const testimonials = [
-  {
-    quote:
-      "Webropol gives us a single place to listen to both employees and customers. The AI summaries save our team days of manual analysis every quarter.",
-    name: "Anna Korhonen",
-    role: "Head of People, Nordic retail group",
-    initials: "AK",
-  },
-  {
-    quote:
-      "Setup was effortless and the local support is outstanding. We launched our first NPS programme across four markets in under two weeks.",
-    name: "James Whitfield",
-    role: "CX Director, UK services company",
-    initials: "JW",
-  },
-  {
-    quote:
-      "Accessibility was non-negotiable for our public-sector work. Webropol met WCAG 2.1 AA out of the box — no workarounds needed.",
-    name: "Sofia Lindqvist",
-    role: "Research Lead, Swedish municipality",
-    initials: "SL",
-  },
-];
+import { SectionHeading } from "../ui";
+import { useI18n } from "@/lib/i18n";
 
 export function Customers() {
+  const { t } = useI18n();
   return (
     <section id="customers" className="bg-surface py-20 lg:py-28">
       <div className="container-x">
         <SectionHeading
-          eyebrow="Customers"
-          title="Loved by teams that put experience first"
+          eyebrow={t.customers.eyebrow}
+          title={t.customers.title}
         />
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {testimonials.map((t) => (
-            <figure key={t.name} className="surface-card flex flex-col p-7">
+          {t.customers.testimonials.map((c) => (
+            <figure key={c.name} className="surface-card flex flex-col p-7">
               <div className="flex gap-1 text-brand-text" aria-hidden>
                 {Array.from({ length: 5 }).map((_, i) => (
                   <svg
@@ -49,17 +29,17 @@ export function Customers() {
                 ))}
               </div>
               <blockquote className="mt-5 flex-1 text-base leading-relaxed text-fg">
-                “{t.quote}”
+                “{c.quote}”
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-panel text-sm font-semibold text-brand-text ring-1 ring-inset ring-line">
-                  {t.initials}
+                  {c.initials}
                 </span>
                 <span>
                   <span className="block text-sm font-semibold text-fg">
-                    {t.name}
+                    {c.name}
                   </span>
-                  <span className="block text-sm text-faint">{t.role}</span>
+                  <span className="block text-sm text-faint">{c.role}</span>
                 </span>
               </figcaption>
             </figure>
