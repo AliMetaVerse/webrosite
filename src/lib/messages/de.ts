@@ -23,16 +23,94 @@ export const de: Messages = {
     language: "Sprache",
   },
   theme: {
-    change: "Design-Thema wechseln",
-    label: "Thema",
-    direction: "Designrichtung",
-    names: {
-      editorial: { name: "Editorial Light", hint: "Hell, edel, hochwertig" },
-      cinematic: { name: "Cinematic Dark", hint: "Dunkel, leuchtend, modern" },
-      swiss: { name: "Swiss Corporate", hint: "Ruhig, strukturiert, redaktionell" },
-    },
+    toggle: "Zwischen Nacht- und Tagseite wechseln",
+    night: "Nachtseite",
+    day: "Tagseite",
   },
   hero: {
+    core: "Umfrage & Reporting",
+    modules: "Plattform-Module",
+    // Hero orbit: what the core, the CX / EX bands and each module do.
+    // `modules` follows the MODULES order in components/orbit.tsx.
+    orbit: {
+      hint: "Wählen Sie ein Modul oder das CX- bzw. EX-Band, um zu sehen, was es leistet.",
+      bandCx: "Module für CX",
+      bandEx: "Module für EX",
+      all: "Alle",
+      previous: "Vorheriges Modul",
+      next: "Nächstes Modul",
+      groups: {
+        cx: "Kundenerlebnis",
+        ex: "Mitarbeitererlebnis",
+        both: "Kunden- und Mitarbeitererlebnis",
+      },
+      core: {
+        tag: "Der Kern der Plattform",
+        body: "Daten an einem Ort erheben, auswerten und teilen. Beginnen Sie mit dem Kern und ergänzen Sie Module, wenn Ihr Bedarf wächst.",
+      },
+      cx: {
+        tag: "An jedem Kontaktpunkt zuhören",
+        body: "Erfassen Sie Feedback an digitalen und physischen Kontaktpunkten, messen Sie Loyalität (NPS), Aufwand (CES) und Zufriedenheit (CSAT) und handeln Sie nach dem, was Kunden Ihnen sagen.",
+      },
+      ex: {
+        tag: "Wissen, was Mitarbeitenden wichtig ist",
+        body: "Von Recruiting und Onboarding bis zu Puls-, eNPS- und Austrittsbefragungen: Finden Sie heraus, was Zufriedenheit prägt, vereinbaren Sie Maßnahmen mit Ihren Teams und verfolgen Sie, wie sich das Engagement verändert.",
+      },
+      modules: [
+        {
+          tag: "Feedback nach jedem Anruf",
+          body: "Eine Android-App, die direkt nach dem Kundengespräch einen Umfragelink per SMS verschickt — ganz ohne Integrationsprojekt.",
+        },
+        {
+          tag: "Sofort-Feedback vor Ort",
+          body: "Webropol Online Touch Tablet: ein Touchscreen-Terminal für Wartebereiche, Serviceschalter und Geschäfte. Feedback wird direkt nach dem Kontakt erfasst und in Echtzeit je Standort ausgewertet.",
+        },
+        {
+          tag: "Alltags-Feedback per App",
+          body: "Eine mobile App für laufendes tägliches oder wöchentliches Feedback, Reklamationen und schnelle Meldungen — im Büro oder unterwegs.",
+        },
+        {
+          tag: "Offene Antworten verstehen",
+          body: "Automatische Sentimentanalyse, Themen, Emotionen und Wortwolken für Freitextantworten, dazu die Übersetzung mehrsprachiger Antworten in eine Sprache.",
+        },
+        {
+          tag: "Profi-Statistik und Prognosen",
+          body: "Statistische Tests sowie Korrelations-, Faktor-, Cluster- und Regressionsanalysen. Mit Insight simulieren und prognostizieren Sie Ergebnisse ohne Statistikkenntnisse.",
+        },
+        {
+          tag: "Erkenntnisse für jede Ebene",
+          body: "Bilden Sie Ihre Organisationsstruktur ab, damit Umfragen und gefilterte Berichte genau die richtigen Bereiche und Teams erreichen — auch bei Personalwechseln.",
+        },
+        {
+          tag: "Dashboards in Echtzeit",
+          body: "Führen Sie Kennzahlen aus verschiedenen Quellen auf Live-Dashboards zusammen und teilen Sie sie mit einem Klick mit Teams, Bereichen oder einzelnen Personen.",
+        },
+        {
+          tag: "Mit Ihren Systemen verbunden",
+          body: "Eine REST-API verbindet Webropol mit CRM, HRM und ERP: Umfragen werden automatisch ausgelöst, Daten fließen in beide Richtungen. Unterstützt Single Sign-on.",
+        },
+        {
+          tag: "Von der Einladung zur Erkenntnis",
+          body: "Einladungen, Anmeldung, Wartelisten, Zahlungen, Check-in per App und Feedback danach — für Präsenz-, Online- und Hybrid-Events.",
+        },
+        {
+          tag: "Vorgänge an die richtige Stelle",
+          body: "Eingehende Formulare werden automatisch an die zuständige Person geleitet. Benachrichtigungen, Kommentare, Rückfragen und Echtzeit-Tracking an einem Ort.",
+        },
+        {
+          tag: "Ein sicherer Meldekanal",
+          body: "Ein geschützter, in beide Richtungen anonymer Kanal zur Meldung von Fehlverhalten. Fertige Formulare und Bearbeitungsstufen im Einklang mit EU-Vorgaben.",
+        },
+        {
+          tag: "Bewertete Tests und Skill-Mapping",
+          body: "Erstellen Sie bewertete Tests und Quizze, die automatisch ausgewertet werden und Ergebnisse sofort anzeigen. Erfassen Sie Kompetenzen und planen Sie Schulungen.",
+        },
+        {
+          tag: "Feedback aus allen Richtungen",
+          body: "Verbinden Sie Selbsteinschätzung mit Feedback von Kolleginnen und Kollegen, Mitarbeitenden und Vorgesetzten — mit Fragen und Berichten von HR-Fachleuten.",
+        },
+      ],
+    },
     badge: "Jetzt mit fortschrittlicher KI",
     title1: "Jede Antwort,",
     title2: "eine Entscheidung.",

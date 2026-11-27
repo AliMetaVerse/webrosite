@@ -67,7 +67,7 @@ export function EmbedReset() {
         <button
           type="button"
           onClick={onReset}
-          className="rounded-btn underline decoration-line-strong underline-offset-4 transition-colors hover:text-brand-text"
+          className="rounded-btn underline decoration-line-strong underline-offset-4 transition-colors hover:text-signal"
         >
           Reset embeds
         </button>
@@ -76,7 +76,7 @@ export function EmbedReset() {
       <button
         type="button"
         onClick={onToggleSafeMode}
-        className="rounded-btn underline decoration-line-strong underline-offset-4 transition-colors hover:text-brand-text"
+        className="rounded-btn underline decoration-line-strong underline-offset-4 transition-colors hover:text-signal"
       >
         {disabled ? "Turn embeds back on" : "Turn embeds off"}
       </button>

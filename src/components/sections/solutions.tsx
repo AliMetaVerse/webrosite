@@ -1,95 +1,108 @@
-"use client";
-
-import { SectionHeading, Button, ArrowRightIcon } from "../ui";
-import { useI18n } from "@/lib/i18n";
+import type { CSSProperties } from "react";
+import { SectionHeading, Button } from "../ui";
 import {
+  ArrowRightIcon,
   ChartIcon,
   HeartIcon,
   PulseIcon,
   SurveyIcon,
   UsersIcon,
 } from "../icons";
+import type { Messages } from "@/lib/messages/en";
 
-const solutionIcons = [UsersIcon, HeartIcon];
+// Employee experience is the warm world, customer experience the teal one —
+// the same pairing as the CX / EX bands in the hero.
+const worlds = [
+  { Icon: UsersIcon, color: "var(--ember)" },
+  { Icon: HeartIcon, color: "var(--signal)" },
+];
 const moduleIcons = [SurveyIcon, ChartIcon, PulseIcon];
 
-export function Solutions() {
-  const { t } = useI18n();
+export function Solutions({ t }: { t: Messages }) {
   return (
-    <section id="solutions" className="bg-panel py-20 lg:py-28">
+    <section id="solutions" className="bg-panel py-24 lg:py-36">
       <div className="container-x">
         <SectionHeading
+          index="02"
           eyebrow={t.solutions.eyebrow}
           title={t.solutions.title}
           intro={t.solutions.intro}
         />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div className="mt-16 grid gap-6 lg:grid-cols-2">
           {t.solutions.items.map((s, i) => {
-            const Icon = solutionIcons[i];
+            const { Icon, color } = worlds[i];
             return (
-              <div
+              <article
                 key={i}
-                className="group surface-card card-lift overflow-hidden p-8"
+                className="reveal panel-card lift overflow-hidden p-8 lg:p-10"
+                style={{ "--c": color } as CSSProperties}
               >
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-card bg-brand text-brand-ink shadow-soft">
-                    <Icon className="text-[1.75rem]" />
-                  </span>
-                  <span className="text-sm font-semibold uppercase tracking-wide text-faint">
+                <div
+                  className="limb -right-24 -top-56 h-96 w-96 rotate-180"
+                  aria-hidden="true"
+                />
+                <div className="relative">
+                  <p
+                    className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em]"
+                    style={{ color }}
+                  >
+                    <Icon className="text-lg" />
                     {s.tag}
-                  </span>
+                  </p>
+                  <h3 className="mt-16 max-w-md font-display text-3xl font-semibold leading-tight tracking-tight text-fg sm:text-4xl">
+                    {s.title}
+                  </h3>
+                  <p className="mt-4 max-w-md text-base leading-relaxed text-muted">
+                    {s.body}
+                  </p>
+                  <ul className="mt-7 flex flex-wrap gap-2">
+                    {s.points.map((p) => (
+                      <li
+                        key={p}
+                        className="rounded-btn border border-line px-3 py-1.5 text-sm text-muted"
+                      >
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button href="#contact" variant="ghost" className="mt-8 px-0">
+                    {t.solutions.learnMore}
+                    <ArrowRightIcon className="text-base" />
+                  </Button>
                 </div>
-                <h3 className="mt-6 text-2xl font-semibold tracking-tight text-fg">
-                  {s.title}
-                </h3>
-                <p className="mt-3 text-base leading-relaxed text-muted">
-                  {s.body}
-                </p>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {s.points.map((p) => (
-                    <li
-                      key={p}
-                      className="rounded-btn bg-panel px-3 py-1.5 text-sm font-medium text-muted ring-1 ring-inset ring-line"
-                    >
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-                <Button
-                  href="#contact"
-                  variant="ghost"
-                  className="mt-7 -ml-3 px-3"
-                >
-                  {t.solutions.learnMore}
-                  <ArrowRightIcon className="text-base" />
-                </Button>
-              </div>
+              </article>
             );
           })}
         </div>
 
-        <div id="platform" className="mt-6 grid gap-5 sm:grid-cols-3">
+        {/* Platform modules as three stops along one flight path. */}
+        <ol
+          id="platform"
+          className="mt-20 grid gap-10 border-t border-line-strong sm:grid-cols-3 sm:gap-8"
+        >
           {t.solutions.modules.map((m, i) => {
             const Icon = moduleIcons[i];
             return (
-              <div
-                key={i}
-                className="surface-card p-6 transition-colors hover:border-line-strong"
-              >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-card bg-panel text-brand-text ring-1 ring-inset ring-line">
-                  <Icon className="text-xl" />
-                </span>
-                <h4 className="mt-4 text-base font-semibold text-fg">
+              <li key={i} className="reveal relative pt-8">
+                <span
+                  className="absolute -top-[5px] left-0 h-[9px] w-[9px] rounded-full bg-signal"
+                  aria-hidden="true"
+                />
+                <div className="flex items-center gap-3">
+                  <Icon className="text-2xl text-signal" />
+                  <span className="font-mono text-xs text-faint">0{i + 1}</span>
+                </div>
+                <h3 className="mt-5 font-display text-xl font-semibold text-fg">
                   {m.title}
-                </h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                </h3>
+                <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
                   {m.body}
                 </p>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </div>
     </section>
   );

@@ -1,15 +1,9 @@
-"use client";
-
-import Link from "next/link";
 import { Logo } from "./logo";
 import { LinkedInIcon } from "./icons";
 import { EmbedReset } from "./embed-reset";
-import { useI18n } from "@/lib/i18n";
+import type { Messages } from "@/lib/messages/en";
 
-
-
-export function Footer() {
-  const { t } = useI18n();
+export function Footer({ t }: { t: Messages }) {
   const { columns, badges } = t.footer;
   return (
     <footer id="contact" className="border-t border-line bg-panel">
@@ -20,38 +14,40 @@ export function Footer() {
             <p className="mt-5 text-sm leading-relaxed text-muted">
               {t.footer.about}
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <ul className="mt-6 flex flex-wrap gap-2">
               {badges.map((b) => (
-                <span
+                <li
                   key={b}
-                  className="rounded-btn bg-card px-3 py-1 text-xs font-medium text-muted ring-1 ring-inset ring-line"
+                  className="rounded-btn border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-muted"
                 >
                   {b}
-                </span>
+                </li>
               ))}
-            </div>
-            <Link
+            </ul>
+            <a
               href="#"
               aria-label={t.footer.linkedin}
-              className="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-card text-faint ring-1 ring-inset ring-line transition-colors hover:text-brand-text"
+              className="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-signal hover:text-signal"
             >
-              <LinkedInIcon className="text-xl" />
-            </Link>
+              <LinkedInIcon className="text-lg" />
+            </a>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {columns.map((col) => (
               <div key={col.title}>
-                <h3 className="text-sm font-semibold text-fg">{col.title}</h3>
+                <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-faint">
+                  {col.title}
+                </h3>
                 <ul className="mt-4 space-y-3">
                   {col.links.map((link) => (
                     <li key={link}>
-                      <Link
+                      <a
                         href="#"
-                        className="text-sm text-muted transition-colors hover:text-brand-text"
+                        className="text-sm text-muted transition-colors hover:text-signal"
                       >
                         {link}
-                      </Link>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -63,15 +59,15 @@ export function Footer() {
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 text-sm text-faint sm:flex-row">
           <p>© 2026 Webropol</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link href="#" className="hover:text-brand-text">
+            <a href="#" className="transition-colors hover:text-signal">
               {t.footer.accessibility}
-            </Link>
-            <Link href="#" className="hover:text-brand-text">
+            </a>
+            <a href="#" className="transition-colors hover:text-signal">
               {t.footer.privacy}
-            </Link>
-            <Link href="#login" className="hover:text-brand-text">
+            </a>
+            <a href="#login" className="transition-colors hover:text-signal">
               {t.footer.login}
-            </Link>
+            </a>
           </div>
         </div>
 

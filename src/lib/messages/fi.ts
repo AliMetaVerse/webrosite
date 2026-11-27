@@ -23,16 +23,94 @@ export const fi: Messages = {
     language: "Kieli",
   },
   theme: {
-    change: "Vaihda ulkoasuteemaa",
-    label: "Teema",
-    direction: "Ulkoasun suunta",
-    names: {
-      editorial: { name: "Editorial Light", hint: "Kirkas, hiottu, premium" },
-      cinematic: { name: "Cinematic Dark", hint: "Tumma, hehkuva, moderni" },
-      swiss: { name: "Swiss Corporate", hint: "Rauhallinen, jäsennelty, toimituksellinen" },
-    },
+    toggle: "Vaihda yö- ja päiväpuolen välillä",
+    night: "Yöpuoli",
+    day: "Päiväpuoli",
   },
   hero: {
+    core: "Kysely & raportointi",
+    modules: "Alustan moduulit",
+    // Hero orbit: what the core, the CX / EX bands and each module do.
+    // `modules` follows the MODULES order in components/orbit.tsx.
+    orbit: {
+      hint: "Valitse moduuli tai CX- ja EX-kaari nähdäksesi, mitä se tekee.",
+      bandCx: "CX-moduulit",
+      bandEx: "EX-moduulit",
+      all: "Kaikki",
+      previous: "Edellinen moduuli",
+      next: "Seuraava moduuli",
+      groups: {
+        cx: "Asiakaskokemus",
+        ex: "Työntekijäkokemus",
+        both: "Asiakas- ja työntekijäkokemus",
+      },
+      core: {
+        tag: "Alustan ydin",
+        body: "Kerää, analysoi ja jaa tietoa yhdessä paikassa. Aloita ytimestä ja lisää moduuleja tarpeidesi kasvaessa.",
+      },
+      cx: {
+        tag: "Kuuntele jokaisessa kohtaamisessa",
+        body: "Kerää palautetta digitaalisissa ja fyysisissä kohtaamispisteissä, mittaa uskollisuutta (NPS), vaivattomuutta (CES) ja tyytyväisyyttä (CSAT) ja toimi asiakkaiden kertoman pohjalta.",
+      },
+      ex: {
+        tag: "Tiedä, mikä henkilöstöllesi on tärkeää",
+        body: "Rekrytoinnista ja perehdytyksestä pulssi-, eNPS- ja lähtökyselyihin: löydä tyytyväisyyden tekijät, sovi toimenpiteistä tiimien kanssa ja seuraa sitoutumisen kehitystä.",
+      },
+      modules: [
+        {
+          tag: "Palaute jokaisen puhelun jälkeen",
+          body: "Android-sovellus lähettää kyselylinkin tekstiviestillä heti asiakaspuhelun päätyttyä — ilman integraatioprojektia.",
+        },
+        {
+          tag: "Välitön palaute paikan päällä",
+          body: "Webropol Online Touch Tablet: kosketusnäyttöteline auloihin, palvelupisteisiin ja myymälöihin. Palaute kerätään heti kohtaamisen jälkeen ja raportoidaan reaaliajassa toimipisteittäin.",
+        },
+        {
+          tag: "Arjen palaute sovelluksella",
+          body: "Mobiilisovellus jatkuvaan päivittäiseen tai viikoittaiseen palautteeseen, reklamaatioihin ja nopeisiin ilmoituksiin — toimistolla tai liikkeellä.",
+        },
+        {
+          tag: "Avoimet vastaukset ymmärrettävästi",
+          body: "Automaattinen sentimenttianalyysi, aiheet, tunteet ja sanapilvet avoimille vastauksille sekä erikielisten vastausten kääntäminen yhdelle kielelle.",
+        },
+        {
+          tag: "Ammattilaistason tilastot ja ennusteet",
+          body: "Tilastolliset testit sekä korrelaatio-, faktori-, klusteri- ja regressioanalyysit. Insight-työkalulla simuloit ja ennustat tuloksia ilman tilastotieteen osaamista.",
+        },
+        {
+          tag: "Tieto oikealle tasolle",
+          body: "Mallinna organisaatiosi rakenne, niin kyselyt ja suodatetut raportit tavoittavat juuri oikeat yksiköt ja tiimit — myös henkilöstön vaihtuessa.",
+        },
+        {
+          tag: "Reaaliaikaiset koontinäytöt",
+          body: "Kokoa eri lähteiden avainluvut reaaliaikaisiin verkkonäkymiin ja jaa ne tiimeille, yksiköille tai yksittäisille henkilöille yhdellä klikkauksella.",
+        },
+        {
+          tag: "Yhteys järjestelmiisi",
+          body: "REST-rajapinta yhdistää Webropolin CRM-, HR- ja ERP-järjestelmiisi: kyselyt käynnistyvät automaattisesti ja tieto liikkuu molempiin suuntiin. Tukee kertakirjautumista.",
+        },
+        {
+          tag: "Kutsuista oivalluksiin",
+          body: "Kutsut, ilmoittautumiset, jonotuslistat, maksut, sisäänkirjaus mobiilisovelluksella ja palautteen keruu — lähi-, etä- ja hybriditapahtumiin.",
+        },
+        {
+          tag: "Lomakkeet oikealle käsittelijälle",
+          body: "Saapuvat lomakkeet ohjautuvat automaattisesti oikealle käsittelijälle. Ilmoitukset, kommentit, lisätietopyynnöt ja reaaliaikainen seuranta samassa paikassa.",
+        },
+        {
+          tag: "Turvallinen ilmoituskanava",
+          body: "Suojattu ja molempiin suuntiin anonyymi kanava väärinkäytösten ilmoittamiseen. Valmiit lomakkeet ja käsittelyvaiheet EU-sääntelyn mukaisesti.",
+        },
+        {
+          tag: "Pisteytetyt testit ja osaamiskartoitus",
+          body: "Luo pisteytettyjä testejä ja visoja, jotka tarkistetaan automaattisesti ja näyttävät tulokset heti. Kartoita osaaminen ja suunnittele koulutukset.",
+        },
+        {
+          tag: "Palaute joka suunnasta",
+          body: "Yhdistä itsearviointi kollegoiden, alaisten ja esihenkilöiden palautteeseen HR-asiantuntijoiden laatimilla kysymyksillä ja raporteilla.",
+        },
+      ],
+    },
     badge: "Nyt edistyneellä tekoälyllä",
     title1: "Jokainen vastaus,",
     title2: "päätös.",

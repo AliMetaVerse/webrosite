@@ -1,50 +1,47 @@
-"use client";
+import type { CSSProperties } from "react";
+import { Button } from "../ui";
+import { ArrowRightIcon, CheckIcon } from "../icons";
+import type { Messages } from "@/lib/messages/en";
 
-import { Button, ArrowRightIcon } from "../ui";
-import { CheckIcon } from "../icons";
-import { useI18n } from "@/lib/i18n";
-
-export function CTA() {
-  const { t } = useI18n();
+// Closing panel: sunrise over the planet's limb.
+export function CTA({ t }: { t: Messages }) {
   return (
-    <section className="bg-surface py-20 lg:py-28">
+    <section className="bg-surface pb-24 lg:pb-36">
       <div className="container-x">
-        <div className="brand-surface relative overflow-hidden rounded-card px-6 py-16 text-center sm:px-12 lg:py-20">
-          <div className="bg-grid deco absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+        <div className="reveal panel-card relative overflow-hidden px-6 pb-44 pt-16 text-center sm:px-12 sm:pb-56 lg:pt-24">
+          <div className="starfield" aria-hidden="true" />
           <div
-            className="deco absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/10 blur-3xl"
-            aria-hidden
+            className="limb left-1/2 top-[calc(100%-7rem)] aspect-square w-[170%] -translate-x-1/2 sm:top-[calc(100%-10rem)] sm:w-[120%]"
+            style={{ "--c": "var(--signal)" } as CSSProperties}
+            aria-hidden="true"
           />
-          <div className="relative mx-auto max-w-2xl">
-            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <div className="relative mx-auto max-w-3xl">
+            <h2 className="font-display text-4xl font-semibold leading-[1.02] tracking-tight text-fg text-balance sm:text-6xl">
               {t.cta.title}
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-white/85 text-pretty">
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
               {t.cta.body}
             </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button
-                href="#contact"
-                variant="white"
-                className="px-6 py-3 text-base"
-              >
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button href="#contact" className="px-7 py-3.5 text-base">
                 {t.cta.demo}
                 <ArrowRightIcon className="text-base" />
               </Button>
               <Button
                 href="#login"
-                className="bg-white/10 px-6 py-3 text-base text-white ring-1 ring-inset ring-white/30 hover:bg-white/20"
+                variant="secondary"
+                className="px-7 py-3.5 text-base"
               >
                 {t.cta.login}
               </Button>
             </div>
-            <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <ul className="mt-9 flex flex-wrap justify-center gap-x-6 gap-y-2">
               {t.cta.points.map((p) => (
                 <li
                   key={p}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-white/90"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-muted"
                 >
-                  <CheckIcon className="text-base text-white/80" />
+                  <CheckIcon className="text-base text-signal" />
                   {p}
                 </li>
               ))}

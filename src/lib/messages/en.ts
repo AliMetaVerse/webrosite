@@ -21,16 +21,94 @@ export const en = {
     language: "Language",
   },
   theme: {
-    change: "Change design theme",
-    label: "Theme",
-    direction: "Design direction",
-    names: {
-      editorial: { name: "Editorial Light", hint: "Bright, refined, premium" },
-      cinematic: { name: "Cinematic Dark", hint: "Dark, glowing, modern" },
-      swiss: { name: "Swiss Corporate", hint: "Calm, structured, editorial" },
-    },
+    toggle: "Switch between night side and day side",
+    night: "Night side",
+    day: "Day side",
   },
   hero: {
+    core: "Survey & Reporting",
+    modules: "Platform modules",
+    // Hero orbit: what the core, the CX / EX bands and each module do.
+    // `modules` follows the MODULES order in components/orbit.tsx.
+    orbit: {
+      hint: "Select a module, or the CX and EX bands, to see what it does.",
+      bandCx: "Modules for CX",
+      bandEx: "Modules for EX",
+      all: "All",
+      previous: "Previous module",
+      next: "Next module",
+      groups: {
+        cx: "Customer Experience",
+        ex: "Employee Experience",
+        both: "Customer & Employee Experience",
+      },
+      core: {
+        tag: "The core of the platform",
+        body: "Collect, analyse and share data in one place. Start with the core and add modules as your needs grow.",
+      },
+      cx: {
+        tag: "Listen at every touchpoint",
+        body: "Collect feedback across digital and physical touchpoints, measure loyalty (NPS), ease (CES) and satisfaction (CSAT), and act on what customers tell you.",
+      },
+      ex: {
+        tag: "Know what matters to your people",
+        body: "From recruitment and onboarding to pulse, eNPS and exit surveys: find what drives satisfaction, agree actions with your teams and track how engagement changes.",
+      },
+      modules: [
+        {
+          tag: "Feedback after every call",
+          body: "An Android app that texts a survey link the moment a customer call ends — no integration project needed.",
+        },
+        {
+          tag: "Instant feedback on-site",
+          body: "Webropol Online Touch Tablet: a touch-screen stand for lobbies, service desks and shops. It captures feedback right after the encounter and reports in real time by location.",
+        },
+        {
+          tag: "Everyday feedback in an app",
+          body: "A mobile app for continuous daily or weekly feedback, claims and quick notifications — at the office or on the go.",
+        },
+        {
+          tag: "Open answers, understood",
+          body: "Automatic sentiment, topics, emotions and word clouds for open-text responses, with answers in many languages translated into one.",
+        },
+        {
+          tag: "Professional statistics and prediction",
+          body: "Statistical tests plus correlation, factor, cluster and regression analysis. Insight lets you simulate and predict outcomes without statistical expertise.",
+        },
+        {
+          tag: "Insights for every level",
+          body: "Mirror your organisation’s structure so surveys and filtered reports reach exactly the right units and teams — even as people move.",
+        },
+        {
+          tag: "Real-time dashboards",
+          body: "Bring key metrics from different sources onto live online dashboards and share them with teams, units or individuals in one click.",
+        },
+        {
+          tag: "Connected to your systems",
+          body: "A REST API links Webropol to your CRM, HRM and ERP, so surveys trigger automatically and data flows both ways. Works with single sign-on.",
+        },
+        {
+          tag: "From invites to insights",
+          body: "Invitations, registration, waiting lists, payments, check-in by mobile app and feedback afterwards — for live, online and hybrid events.",
+        },
+        {
+          tag: "Forms routed, tasks tracked",
+          body: "Incoming forms are routed to the right handler automatically, with notifications, comments, information requests and real-time tracking in one place.",
+        },
+        {
+          tag: "A safe channel to speak up",
+          body: "A secure, two-way anonymous channel for reporting misconduct, with ready-made forms and handling stages in line with EU rules.",
+        },
+        {
+          tag: "Scored tests and skill mapping",
+          body: "Create scored tests and quizzes that grade automatically and show results instantly, then map skills and plan training.",
+        },
+        {
+          tag: "Feedback from every angle",
+          body: "Combine self-evaluation with feedback from peers, direct reports and supervisors, using questions and reports prepared by HR experts.",
+        },
+      ],
+    },
     badge: "Now with advanced AI",
     title1: "Every answer,",
     title2: "a decision.",

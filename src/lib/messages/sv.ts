@@ -23,16 +23,94 @@ export const sv: Messages = {
     language: "Språk",
   },
   theme: {
-    change: "Byt designtema",
-    label: "Tema",
-    direction: "Designriktning",
-    names: {
-      editorial: { name: "Editorial Light", hint: "Ljus, förfinad, premium" },
-      cinematic: { name: "Cinematic Dark", hint: "Mörk, glödande, modern" },
-      swiss: { name: "Swiss Corporate", hint: "Lugn, strukturerad, redaktionell" },
-    },
+    toggle: "Växla mellan nattsida och dagsida",
+    night: "Nattsida",
+    day: "Dagsida",
   },
   hero: {
+    core: "Enkät & rapportering",
+    modules: "Plattformens moduler",
+    // Hero orbit: what the core, the CX / EX bands and each module do.
+    // `modules` follows the MODULES order in components/orbit.tsx.
+    orbit: {
+      hint: "Välj en modul eller CX- och EX-bandet för att se vad den gör.",
+      bandCx: "Moduler för CX",
+      bandEx: "Moduler för EX",
+      all: "Alla",
+      previous: "Föregående modul",
+      next: "Nästa modul",
+      groups: {
+        cx: "Kundupplevelse",
+        ex: "Medarbetarupplevelse",
+        both: "Kund- och medarbetarupplevelse",
+      },
+      core: {
+        tag: "Plattformens kärna",
+        body: "Samla in, analysera och dela data på ett ställe. Börja med kärnan och lägg till moduler när behoven växer.",
+      },
+      cx: {
+        tag: "Lyssna i varje kontaktpunkt",
+        body: "Samla in feedback i digitala och fysiska kontaktpunkter, mät lojalitet (NPS), enkelhet (CES) och nöjdhet (CSAT) och agera på det kunderna berättar.",
+      },
+      ex: {
+        tag: "Vet vad som är viktigt för medarbetarna",
+        body: "Från rekrytering och introduktion till puls-, eNPS- och avslutsenkäter: hitta det som driver trivseln, kom överens om åtgärder med teamen och följ hur engagemanget förändras.",
+      },
+      modules: [
+        {
+          tag: "Feedback efter varje samtal",
+          body: "En Android-app som skickar en enkätlänk via sms direkt när kundsamtalet avslutas — utan integrationsprojekt.",
+        },
+        {
+          tag: "Direkt feedback på plats",
+          body: "Webropol Online Touch Tablet: en pekskärm på stativ för väntrum, servicediskar och butiker. Feedback samlas in direkt efter mötet och rapporteras i realtid per plats.",
+        },
+        {
+          tag: "Vardagsfeedback i en app",
+          body: "En mobilapp för löpande daglig eller veckovis feedback, reklamationer och snabba meddelanden — på kontoret eller på språng.",
+        },
+        {
+          tag: "Fritextsvar som går att förstå",
+          body: "Automatisk sentimentanalys, ämnen, känslor och ordmoln för fritextsvar, samt översättning av svar på olika språk till ett.",
+        },
+        {
+          tag: "Professionell statistik och prognoser",
+          body: "Statistiska test samt korrelations-, faktor-, kluster- och regressionsanalys. Med Insight simulerar och förutser du utfall utan statistikkunskaper.",
+        },
+        {
+          tag: "Insikter till rätt nivå",
+          body: "Spegla organisationens struktur så att enkäter och filtrerade rapporter når precis rätt enheter och team — även när personal byts ut.",
+        },
+        {
+          tag: "Dashboards i realtid",
+          body: "Samla nyckeltal från olika källor på levande onlinedashboards och dela dem med team, enheter eller enskilda personer med ett klick.",
+        },
+        {
+          tag: "Kopplat till era system",
+          body: "Ett REST-API kopplar Webropol till ert CRM-, HR- och ERP-system så att enkäter skickas automatiskt och data flödar åt båda håll. Stöder single sign-on.",
+        },
+        {
+          tag: "Från inbjudan till insikt",
+          body: "Inbjudningar, anmälan, väntelistor, betalningar, incheckning med mobilapp och utvärdering — för fysiska, digitala och hybrida evenemang.",
+        },
+        {
+          tag: "Ärenden till rätt handläggare",
+          body: "Inkommande formulär styrs automatiskt till rätt handläggare. Aviseringar, kommentarer, kompletteringsförfrågningar och uppföljning i realtid på ett ställe.",
+        },
+        {
+          tag: "En trygg kanal för att slå larm",
+          body: "En säker kanal med tvåvägsanonymitet för att rapportera missförhållanden. Färdiga formulär och handläggningssteg i linje med EU:s regler.",
+        },
+        {
+          tag: "Poängsatta test och kompetenskartläggning",
+          body: "Skapa poängsatta test och quiz som rättas automatiskt och visar resultatet direkt. Kartlägg kompetens och planera utbildning.",
+        },
+        {
+          tag: "Feedback från alla håll",
+          body: "Kombinera självskattning med feedback från kollegor, medarbetare och chefer, med frågor och rapporter framtagna av HR-experter.",
+        },
+      ],
+    },
     badge: "Nu med avancerad AI",
     title1: "Varje svar,",
     title2: "ett beslut.",

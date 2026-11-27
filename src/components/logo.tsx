@@ -4,8 +4,8 @@ import { asset } from "@/lib/base-path";
 
 /**
  * Webropol wordmark. The brand "primary" lockup reads well on the light
- * themes (editorial, swiss); the white variant is swapped in for the dark
- * cinematic theme via the [data-theme] cascade in globals.css.
+ * day side; the white variant is swapped in for the dark
+ * night side via the [data-theme] cascade in globals.css.
  */
 export function Logo({ className = "" }: { className?: string }) {
   return (

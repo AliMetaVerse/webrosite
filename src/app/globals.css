@@ -1,22 +1,28 @@
 @import "tailwindcss";
 
 /*
-  Webropol design system
+  Webropol — "Orbit" design system
   ----------------------------------------------------------------------------
-  Three switchable "design directions", selected via [data-theme] on <html>:
+  One direction, two sides of the same planet, selected via [data-theme] on
+  <html>:
 
-    editorial  — Editorial Light  (Stripe / Ramp / Mercury feel)
-    cinematic  — Cinematic Dark   (Linear / Vercel feel)
-    swiss      — Swiss Corporate  (Anthropic / print-grid feel)
+    night — deep space, the default
+    day   — sunlit paper
 
   Components never reference raw palette values. They consume the *semantic*
-  tokens below (surface / fg / brand / line / ...) through Tailwind utilities
-  such as `bg-surface`, `text-fg`, `border-line`, `rounded-card`. Each theme
-  re-maps those tokens, so a single attribute swap re-skins the whole site.
+  tokens below (surface / fg / signal / line / ...) through Tailwind utilities
+  such as `bg-surface`, `text-fg`, `border-line`, `rounded-card`.
+
+  Performance rules this file follows on purpose:
+    - no `filter: blur()` on decoration — glows are plain radial gradients;
+    - no blanket `* { transition }`;
+    - motion is transform / opacity / rotate only, so it stays on the compositor;
+    - scroll reveals are CSS scroll-driven animations, no JavaScript.
 */
 
 @theme {
-  /* Raw brand palette — referenced only by the semantic token blocks below. */
+  /* Raw brand palette. The popup settings dialog is styled with these directly
+     so it stays readable whatever a pasted snippet's CSS does to the tokens. */
   --color-teal-50: #effdfb;
   --color-teal-100: #c9f7f1;
   --color-teal-200: #97ede4;
@@ -52,10 +58,12 @@
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), ui-sans-serif,
+    system-ui, sans-serif;
 }
 
-/* Map semantic tokens to Tailwind utilities. `inline` inlines the var()
-   reference into each utility so the runtime [data-theme] cascade is honoured. */
+/* `inline` inlines the var() reference into each utility so the runtime
+   [data-theme] cascade is honoured. */
 @theme inline {
   --color-surface: var(--surface);
   --color-panel: var(--panel);
@@ -66,153 +74,85 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
-  --color-brand: var(--brand);
-  --color-brand-hover: var(--brand-hover);
-  --color-brand-ink: var(--brand-ink);
-  --color-brand-text: var(--brand-text);
-  --color-accent: var(--accent);
-  --color-accent-text: var(--accent-text);
+  --color-signal: var(--signal);
+  --color-signal-strong: var(--signal-strong);
+  --color-signal-ink: var(--signal-ink);
+  --color-violet: var(--violet);
+  --color-ember: var(--ember);
 
-  --radius-card: var(--card-radius);
-  --radius-btn: var(--btn-radius);
+  --radius-card: 1.5rem;
+  --radius-btn: 9999px;
 }
 
 /* ---------------------------------------------------------------- *
- *  Editorial Light
- * ---------------------------------------------------------------- */
-:root[data-theme="editorial"] {
-  --surface: #ffffff;
-  --panel: #f7f8fa;
-  --card: #ffffff;
-  --card-2: #f7f8fa;
-  --line: #eef0f4;
-  --line-strong: #dde1e9;
-
-  --fg: #101828;
-  --muted: #4d5667;
-  --faint: #6b7589;
-
-  --brand: #0a857f;
-  --brand-hover: #0c6a67;
-  --brand-ink: #ffffff;
-  --brand-text: #0a857f;
-  --accent: #6028e0;
-  --accent-text: #5020bc;
-
-  --ring: #0a857f;
-  --shadow: 0 18px 40px -22px rgba(16, 24, 40, 0.28);
-  --shadow-soft: 0 1px 2px rgba(16, 24, 40, 0.06);
-
-  --card-radius: 1.25rem;
-  --btn-radius: 9999px;
-
-  --grad-from: #11a79e;
-  --grad-to: #7445f5;
-  --panel-grad: linear-gradient(135deg, #0a857f 0%, #5020bc 100%);
-
-  --eyebrow-bg: #effdfb;
-  --eyebrow-fg: #0c6a67;
-  --eyebrow-ring: #c9f7f1;
-
-  --glow-1: rgba(44, 194, 184, 0.30);
-  --glow-2: rgba(148, 114, 255, 0.28);
-  --grid-line: rgba(16, 24, 40, 0.04);
-}
-
-/* ---------------------------------------------------------------- *
- *  Cinematic Dark — the default.
- *
- *  `:root` carries this set so the no-attribute state matches DEFAULT_THEME in
- *  components/theme.tsx (which is also what the server renders). If the inline
- *  boot script is ever blocked, the page stays a coherent dark theme instead of
- *  pairing light tokens with the dark hero layout.
+ *  Night side — the default. `:root` carries it so the no-attribute
+ *  state (boot script blocked) is still a coherent theme.
  * ---------------------------------------------------------------- */
 :root,
-:root[data-theme="cinematic"] {
-  --surface: #080b12;
-  --panel: #0c111c;
-  --card: #111a2b;
-  --card-2: #0e1626;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
+:root[data-theme="night"] {
+  color-scheme: dark;
 
-  --fg: #f3f6fb;
-  --muted: #9aa6b8;
-  --faint: #6f7d92;
+  --surface: #04070d;
+  --panel: #070c15;
+  --card: #0b131f;
+  --card-2: #101a29;
+  --line: rgba(148, 190, 230, 0.12);
+  --line-strong: rgba(148, 190, 230, 0.28);
 
-  --brand: #2cc2b8;
-  --brand-hover: #5cdcd1;
-  --brand-ink: #052523;
-  --brand-text: #5cdcd1;
-  --accent: #9472ff;
-  --accent-text: #b8a5ff;
+  --fg: #eef4fb;
+  --muted: #a3b3c6;
+  --faint: #74869d;
 
-  --ring: #2cc2b8;
-  --shadow: 0 30px 80px -28px rgba(0, 0, 0, 0.85);
-  --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.04);
+  --signal: #45e3d3;
+  --signal-strong: #8af3e8;
+  --signal-ink: #02201e;
+  --violet: #a992ff;
+  --ember: #ffb37a;
 
-  --card-radius: 1.25rem;
-  --btn-radius: 9999px;
-
-  --grad-from: #5cdcd1;
-  --grad-to: #b8a5ff;
-  --panel-grad: linear-gradient(135deg, #0c2e2c 0%, #211a4d 100%);
-
-  --eyebrow-bg: rgba(44, 194, 184, 0.10);
-  --eyebrow-fg: #5cdcd1;
-  --eyebrow-ring: rgba(44, 194, 184, 0.28);
-
-  --glow-1: rgba(44, 194, 184, 0.45);
-  --glow-2: rgba(148, 114, 255, 0.42);
-  --grid-line: rgba(255, 255, 255, 0.05);
+  --star: rgba(255, 255, 255, 0.85);
+  --glow-a: rgba(69, 227, 211, 0.2);
+  --glow-b: rgba(132, 104, 255, 0.2);
+  --sweep: rgba(69, 227, 211, 0.3);
+  --nav-bg: rgba(8, 14, 23, 0.93);
+  --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
 }
 
 /* ---------------------------------------------------------------- *
- *  Swiss Corporate
+ *  Day side
  * ---------------------------------------------------------------- */
-:root[data-theme="swiss"] {
-  --surface: #fbfaf7;
-  --panel: #f1efe9;
-  --card: #ffffff;
-  --card-2: #f6f4ef;
-  --line: #e3e0d7;
-  --line-strong: #161616;
+:root[data-theme="day"] {
+  color-scheme: light;
 
-  --fg: #161616;
-  --muted: #45433d;
-  --faint: #6f6c63;
+  --surface: #f3f0e8;
+  --panel: #ebe7dc;
+  --card: #fbfaf5;
+  --card-2: #f6f3ea;
+  --line: rgba(13, 21, 32, 0.11);
+  --line-strong: rgba(13, 21, 32, 0.28);
 
-  --brand: #161616;
-  --brand-hover: #000000;
-  --brand-ink: #ffffff;
-  --brand-text: #0c6a67;
-  --accent: #5020bc;
-  --accent-text: #5020bc;
+  --fg: #0c141f;
+  --muted: #414d5c;
+  --faint: #5c6778;
 
-  --ring: #161616;
-  --shadow: none;
-  --shadow-soft: none;
+  --signal: #086f6a;
+  --signal-strong: #0a5b57;
+  --signal-ink: #ffffff;
+  --violet: #5a2fd0;
+  --ember: #b8520a;
 
-  --card-radius: 0.125rem;
-  --btn-radius: 0.125rem;
-
-  /* Swiss avoids gradient flourishes — both stops resolve to the ink colour. */
-  --grad-from: #161616;
-  --grad-to: #161616;
-  --panel-grad: #161616;
-
-  --eyebrow-bg: transparent;
-  --eyebrow-fg: #161616;
-  --eyebrow-ring: #161616;
-
-  --glow-1: transparent;
-  --glow-2: transparent;
-  --grid-line: rgba(22, 22, 22, 0.05);
+  --star: rgba(12, 20, 31, 0.2);
+  --glow-a: rgba(17, 167, 158, 0.2);
+  --glow-b: rgba(116, 69, 245, 0.13);
+  --sweep: rgba(8, 111, 106, 0.22);
+  --nav-bg: rgba(251, 250, 245, 0.94);
+  --shadow: 0 30px 60px -34px rgba(12, 20, 31, 0.4);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Anchors land below the floating nav capsule. */
+    scroll-padding-top: 6rem;
   }
   body {
     background: var(--surface);
@@ -221,25 +161,24 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: color-mix(in srgb, var(--brand) 28%, transparent);
+    background: color-mix(in srgb, var(--signal) 30%, transparent);
     color: var(--fg);
   }
-
-  /* Smooth cross-fade when the design direction is switched. */
-  @media (prefers-reduced-motion: no-preference) {
-    body * {
-      transition-property: background-color, border-color, color, fill, stroke,
-        box-shadow;
-      transition-duration: 280ms;
-      transition-timing-function: ease;
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
   }
 }
 
-@layer utilities {
+@layer components {
   .container-x {
     width: 100%;
-    max-width: 80rem;
+    max-width: 78rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -249,129 +188,453 @@
     }
   }
 
-  /* Pill / tag label above section headings. */
-  .eyebrow {
-    display: inline-flex;
+  /* Telemetry-style label: "01 ── WHY CHOOSE WEBROPOL". */
+  .kicker {
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    border-radius: var(--btn-radius);
-    padding: 0.4rem 0.875rem;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    background: var(--eyebrow-bg);
-    color: var(--eyebrow-fg);
-    box-shadow: inset 0 0 0 1px var(--eyebrow-ring);
+    color: var(--signal);
+  }
+  .kicker > span:first-child {
+    flex-shrink: 0;
+    color: var(--faint);
+  }
+  .kicker > span:first-child::after {
+    content: "";
+    display: inline-block;
+    width: 2.5rem;
+    height: 1px;
+    margin-left: 0.75rem;
+    vertical-align: middle;
+    background: var(--line-strong);
   }
 
-  /* Brand wash used for headline accent words. Solid in Swiss. */
   .text-gradient {
-    background: linear-gradient(100deg, var(--grad-from), var(--grad-to));
+    background: linear-gradient(100deg, var(--signal) 10%, var(--violet) 90%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* Large coloured feature band (CTA / Mission / highlight cards). */
-  .brand-surface {
-    background: var(--panel-grad);
-    color: #ffffff;
-  }
-
-  /* Card recipe — flat + sharp in Swiss, soft + rounded elsewhere. */
-  .surface-card {
+  /* Card with a lit upper rim, as if catching light from above. */
+  .panel-card {
+    position: relative;
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: var(--card-radius);
+    border-radius: var(--radius-card);
+    transition: border-color 0.25s ease, transform 0.25s ease;
   }
-  .card-lift {
-    transition: transform 0.3s ease, box-shadow 0.3s ease,
-      border-color 0.3s ease;
+  .panel-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 1.75rem;
+    right: 1.75rem;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--signal) 30%,
+      var(--violet) 70%,
+      transparent
+    );
+    opacity: 0.55;
+    pointer-events: none;
   }
-  .card-lift:hover {
+  .panel-card.lift:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-3px);
+  }
+
+  /* Floating navigation capsule. The blur covers one small element only. */
+  .nav-capsule {
+    background: var(--nav-bg);
+    border: 1px solid var(--line);
     box-shadow: var(--shadow);
-  }
-  [data-theme="editorial"] .card-lift:hover,
-  [data-theme="cinematic"] .card-lift:hover {
-    transform: translateY(-4px);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
   }
 
-  .shadow-card {
+  /* Tiled star dots. Four tile sizes with no common factor never visibly repeat;
+     it is painted once and never animated. */
+  .starfield {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.75;
+    background-image:
+      radial-gradient(1.2px 1.2px at 23px 41px, var(--star) 50%, transparent 51%),
+      radial-gradient(1px 1px at 187px 143px, var(--star) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 259px 301px, var(--star) 50%, transparent 51%),
+      radial-gradient(1px 1px at 97px 233px, var(--star) 50%, transparent 51%),
+      radial-gradient(1px 1px at 131px 97px, var(--star) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 31px 191px, var(--star) 50%, transparent 51%),
+      radial-gradient(1px 1px at 223px 29px, var(--star) 50%, transparent 51%),
+      radial-gradient(1.7px 1.7px at 211px 173px, var(--star) 50%, transparent 51%),
+      radial-gradient(1px 1px at 359px 61px, var(--star) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 67px 347px, var(--star) 50%, transparent 51%),
+      radial-gradient(1px 1px at 307px 281px, var(--star) 50%, transparent 51%),
+      radial-gradient(1px 1px at 149px 19px, var(--star) 50%, transparent 51%),
+      radial-gradient(1px 1px at 67px 201px, var(--star) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 179px 83px, var(--star) 50%, transparent 51%);
+    background-size:
+      331px 331px,
+      331px 331px,
+      331px 331px,
+      331px 331px,
+      263px 263px,
+      263px 263px,
+      263px 263px,
+      419px 419px,
+      419px 419px,
+      419px 419px,
+      419px 419px,
+      419px 419px,
+      233px 233px,
+      233px 233px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  }
+
+  /* Soft colour clouds — gradients, not blurred elements. */
+  .nebula {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(58rem 34rem at 50% -6%, var(--glow-b), transparent 70%),
+      radial-gradient(46rem 26rem at 50% 82%, var(--glow-a), transparent 70%);
+  }
+
+  /* Orbit lines rising from below the fold of a section. */
+  .orbit-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-radial-gradient(
+      circle at 50% 135%,
+      transparent 0 119px,
+      var(--line) 119px 120px
+    );
+    -webkit-mask-image: radial-gradient(ellipse at 50% 100%, #000, transparent 72%);
+    mask-image: radial-gradient(ellipse at 50% 100%, #000, transparent 72%);
+  }
+
+  /* ------------------------------------------------------------ *
+   *  Hero orbital system (components/orbit.tsx)
+   *  The SVG has a 1200 x 640 viewBox with the core (r = 125) at (600, 150)
+   *  and the module badges at r = 385; the percentages below are those
+   *  numbers.
+   * ------------------------------------------------------------ */
+  .orbit {
+    position: relative;
+    aspect-ratio: 15 / 8;
+    /* Never shrinks below a legible size: on phones the outer arc runs off
+       both edges instead. */
+    width: max(100%, 46rem);
+    margin-left: min(0px, calc((100% - 46rem) / 2));
+    /* Lets the popover size itself from the diagram's width (cqw). */
+    container-type: inline-size;
+  }
+  .orbit-sweep-clip {
+    position: absolute;
+    inset: 23.4375% 0 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .orbit-sweep {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 64.167%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 90deg,
+      transparent 0 300deg,
+      var(--sweep) 360deg
+    );
+    -webkit-mask-image: radial-gradient(closest-side, transparent 32.5%, #000 33%);
+    mask-image: radial-gradient(closest-side, transparent 32.5%, #000 33%);
+    animation: orbit-sweep 10s linear infinite;
+  }
+  /* Interactive parts of the orbit: the bands, the modules and the core can
+     all be selected. State comes from data-active set by the component. */
+  .orbit-band,
+  .orbit-sat,
+  .orbit-core {
+    cursor: pointer;
+  }
+  /* A band takes its colour from `color` (text-signal / text-ember). */
+  .orbit-band > path {
+    fill: currentColor;
+    fill-opacity: 0.14;
+    stroke: currentColor;
+    stroke-opacity: 0.45;
+    transition: fill-opacity 0.3s ease;
+  }
+  .orbit-band:hover > path {
+    fill-opacity: 0.22;
+  }
+  .orbit-band[data-active="true"] > path {
+    fill-opacity: 0.36;
+  }
+  .orbit-band-label {
+    fill: currentColor;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .orbit-spoke {
+    stroke: var(--line-strong);
+    transition: stroke 0.3s ease, opacity 0.3s ease;
+  }
+  .orbit-spoke[data-active="true"] {
+    stroke: var(--signal);
+    stroke-width: 2;
+  }
+  .orbit-sat {
+    transition: opacity 0.3s ease;
+  }
+  /* Module badge: a ringed disc with the module's icon. */
+  .orbit-sat-badge {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .orbit-sat-ring {
+    fill: var(--card-2);
+    stroke: var(--line-strong);
+    stroke-width: 3;
+    transition: stroke 0.3s ease;
+  }
+  .orbit-sat-icon {
+    stroke: var(--signal);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .orbit-sat-word {
+    fill: var(--signal);
+  }
+  .orbit-sat:hover .orbit-sat-ring {
+    stroke: var(--fg);
+  }
+  .orbit-sat[data-active="true"] .orbit-sat-ring {
+    stroke: var(--signal);
+  }
+  .orbit-sat[data-active="true"] .orbit-sat-badge {
+    transform: scale(1.16);
+  }
+  .orbit-sat-label {
+    fill: var(--muted);
+    transition: fill 0.3s ease;
+  }
+  .orbit-sat:hover .orbit-sat-label,
+  .orbit-sat[data-active="true"] .orbit-sat-label {
+    fill: var(--fg);
+  }
+  .orbit-core-rim {
+    stroke: rgba(255, 255, 255, 0.25);
+    transition: stroke 0.3s ease, stroke-width 0.3s ease;
+  }
+  .orbit-core:hover .orbit-core-rim,
+  .orbit-core[data-active="true"] .orbit-core-rim {
+    stroke: rgba(255, 255, 255, 0.75);
+    stroke-width: 2;
+  }
+  /* An answer travelling down the selected spoke to the core. */
+  .orbit-pulse {
+    fill: var(--signal);
+    animation: orbit-pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  /* Popover at the heart of the arc, just under the core. It scales with the
+     diagram and never takes the pointer, so what is beneath stays reachable. */
+  .orbit-pop {
+    position: absolute;
+    left: 50%;
+    top: 35.5%;
+    width: 29cqw;
+    translate: -50% 0;
+    padding: 1.3em 1.5em 1.4em;
+    font-size: clamp(12px, 1.15cqw, 14px);
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 1.3em;
     box-shadow: var(--shadow);
+    pointer-events: none;
+    animation: orbit-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .shadow-soft {
-    box-shadow: var(--shadow-soft);
+  .orbit-pop::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 1.5em;
+    right: 1.5em;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--signal), transparent);
   }
-
-  .bg-grid {
-    background-image: linear-gradient(
-        to right,
-        var(--grid-line) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 48px 48px;
+  /* Readout text swapping in. */
+  .swap-in {
+    animation: rise 0.35s ease both;
   }
-
-  /* Decorative glow / grid layers — suppressed entirely in Swiss. */
-  [data-theme="swiss"] .deco {
-    display: none !important;
-  }
-
-  /* Brand logo. The white lockup is the default — it pairs with the dark
-     cinematic tokens on `:root` — and the light themes swap in the primary one.
-     Both directions are stated explicitly so neither depends on source order. */
-  .logo-img--light {
-    display: none;
-  }
-  .logo-img--dark {
-    display: inline-block;
-  }
-  [data-theme="editorial"] .logo-img--light,
-  [data-theme="swiss"] .logo-img--light {
-    display: inline-block;
-  }
-  [data-theme="editorial"] .logo-img--dark,
-  [data-theme="swiss"] .logo-img--dark {
-    display: none;
+  .orbit-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: orbit-halo 5s ease-in-out infinite;
   }
 
-  .animate-float {
-    animation: float 7s ease-in-out infinite;
+  /* A planet's lit limb peeking into a card or section. `--c` is its colour. */
+  .limb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+    background: radial-gradient(
+      circle at 50% 0%,
+      color-mix(in srgb, var(--c) 30%, transparent),
+      transparent 55%
+    );
   }
-  .animate-rise {
-    opacity: 0;
-    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  .rise {
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+  /* For the headline: it is the largest paint, so it moves in but is never
+     hidden while it does. */
+  .rise-solid {
+    animation: rise-solid 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .sheet-in {
+    animation: rise 0.25s ease both;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .animate-float,
-    .animate-rise {
+    .rise,
+    .sheet-in,
+    .orbit-sweep,
+    .orbit-pulse,
+    .orbit-pop,
+    .swap-in,
+    .orbit-halo {
       animation: none;
-      opacity: 1;
+    }
+    .orbit-sweep {
+      display: none;
     }
   }
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-14px);
+/* Unlayered on purpose: these decide `display`, and a layered rule would lose
+   to any Tailwind display utility on the same element. */
+/* Day / night toggle shows the side you would switch to. */
+.theme-icon--day {
+  display: none;
+}
+[data-theme="day"] .theme-icon--day {
+  display: block;
+}
+[data-theme="day"] .theme-icon--night {
+  display: none;
+}
+
+/* Brand logo: the white lockup pairs with night, the primary one with day. */
+.logo-img--light {
+  display: none;
+}
+.logo-img--dark {
+  display: inline-block;
+}
+[data-theme="day"] .logo-img--light {
+  display: inline-block;
+}
+[data-theme="day"] .logo-img--dark {
+  display: none;
+}
+
+/* Scroll reveal, driven by the scroll position itself: no observers, no JS,
+   and browsers without scroll timelines simply show the content. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
   }
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+  }
+}
+@keyframes rise-solid {
+  from {
+    transform: translateY(20px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes orbit-sweep {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes orbit-pulse {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  12%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty));
+  }
+}
+@keyframes orbit-pop {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes orbit-halo {
+  50% {
+    opacity: 0.35;
+    transform: scale(1.06);
   }
 }
 
