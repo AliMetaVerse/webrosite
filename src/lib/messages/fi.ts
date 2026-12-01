@@ -28,7 +28,7 @@ export const fi: Messages = {
     day: "Päiväpuoli",
   },
   widget: {
-    title: "Anna palautetta",
+    title: "Anna meille palautetta",
     close: "Sulje kysely",
   },
   hero: {

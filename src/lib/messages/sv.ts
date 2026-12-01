@@ -28,7 +28,7 @@ export const sv: Messages = {
     day: "Dagsida",
   },
   widget: {
-    title: "Ge din feedback",
+    title: "Ge oss feedback",
     close: "Stäng enkäten",
   },
   hero: {

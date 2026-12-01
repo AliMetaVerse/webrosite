@@ -27,7 +27,7 @@ export const en = {
   },
   // The survey popup's own chrome (see localizeSnippet in widget-injector.tsx).
   widget: {
-    title: "Share your feedback",
+    title: "Give us feedback",
     close: "Close survey",
   },
   hero: {

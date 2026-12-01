@@ -28,7 +28,7 @@ export const de: Messages = {
     day: "Tagseite",
   },
   widget: {
-    title: "Teilen Sie Ihr Feedback",
+    title: "Geben Sie uns Feedback",
     close: "Umfrage schließen",
   },
   hero: {
