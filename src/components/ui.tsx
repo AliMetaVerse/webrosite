@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 type ButtonVariant = "primary" | "secondary" | "ghost";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-signal text-signal-ink hover:bg-signal-strong",
+  primary: "btn-primary bg-signal text-signal-ink hover:bg-signal-strong",
   secondary:
     "text-fg ring-1 ring-inset ring-line-strong hover:bg-card hover:ring-fg/40",
   ghost: "text-signal hover:text-signal-strong",
@@ -19,7 +19,7 @@ export function Button({
 }: { variant?: ButtonVariant } & ComponentProps<"a">) {
   return (
     <a
-      className={`inline-flex items-center justify-center gap-2 rounded-btn px-5 py-2.5 text-sm font-semibold transition-colors ${variants[variant]} ${className}`}
+      className={`btn inline-flex items-center justify-center gap-2 rounded-btn px-5 py-2.5 text-sm font-semibold transition-colors ${variants[variant]} ${className}`}
       {...props}
     >
       {children}

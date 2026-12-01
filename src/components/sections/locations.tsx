@@ -21,7 +21,7 @@ export function Locations({ t }: { t: Messages }) {
           title={t.locations.title}
           intro={t.locations.intro}
         />
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="stagger mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {stations.map((o, i) => (
             <article
               key={o.code}

@@ -22,7 +22,7 @@ export function Why({ t }: { t: Messages }) {
           intro={t.why.intro}
         />
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {t.why.features.map((f, i) => {
             const Icon = icons[i];
             // The first feature (AI) leads the grid at double width.
@@ -35,10 +35,12 @@ export function Why({ t }: { t: Messages }) {
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-line-strong text-signal">
+                  <span className="icon-ring inline-flex h-12 w-12 items-center justify-center rounded-full border border-line-strong text-signal">
                     <Icon className="text-2xl" />
                   </span>
-                  <span className="font-mono text-xs text-faint">0{i + 1}</span>
+                  <span className="card-index font-mono text-xs">
+                    0{i + 1}
+                  </span>
                 </div>
                 <h3
                   className={`mt-8 font-display font-semibold tracking-tight text-fg ${
@@ -74,13 +76,13 @@ export function Why({ t }: { t: Messages }) {
               role="img"
               aria-label="EX + CX"
             >
-              <span className="absolute left-0 flex h-36 w-36 items-center rounded-full border border-ember bg-ember/10 pl-7 font-display text-2xl font-semibold text-ember">
+              <span className="orb-ex absolute left-0 flex h-36 w-36 items-center rounded-full border border-ember bg-ember/10 pl-7 font-display text-2xl font-semibold text-ember">
                 EX
               </span>
-              <span className="absolute right-0 flex h-36 w-36 items-center justify-end rounded-full border border-signal bg-signal/10 pr-7 font-display text-2xl font-semibold text-signal">
+              <span className="orb-cx absolute right-0 flex h-36 w-36 items-center justify-end rounded-full border border-signal bg-signal/10 pr-7 font-display text-2xl font-semibold text-signal">
                 CX
               </span>
-              <HeartIcon className="relative text-2xl text-fg" />
+              <HeartIcon className="beat relative text-2xl text-fg" />
             </div>
           </article>
         </div>

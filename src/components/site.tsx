@@ -4,6 +4,7 @@ import { Navbar } from "./navbar";
 import { Footer } from "./footer";
 import { WidgetInjector } from "./widget-injector";
 import { themeBootScript } from "./theme";
+import { PointerGlow } from "./motion";
 import { Hero } from "./sections/hero";
 import { Trust } from "./sections/trust";
 import { Why } from "./sections/why";
@@ -99,6 +100,7 @@ export function HomePage({ lang }: { lang: LangId }) {
       <Customers t={t} />
       <Locations t={t} />
       <CTA t={t} />
+      <PointerGlow />
     </>
   );
 }

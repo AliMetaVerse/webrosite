@@ -11,13 +11,13 @@ export function Customers({ t }: { t: Messages }) {
           eyebrow={t.customers.eyebrow}
           title={t.customers.title}
         />
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
+        <div className="stagger mt-16 grid gap-6 lg:grid-cols-3">
           {t.customers.testimonials.map((c) => (
             <figure
               key={c.name}
-              className="reveal panel-card flex flex-col p-8"
+              className="reveal panel-card lift flex flex-col p-8"
             >
-              <div className="flex gap-1 text-ember" aria-hidden="true">
+              <div className="stars flex gap-1 text-ember" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <StarIcon key={i} className="text-base" />
                 ))}
@@ -26,7 +26,7 @@ export function Customers({ t }: { t: Messages }) {
                 “{c.quote}”
               </blockquote>
               <figcaption className="mt-8 flex items-center gap-3 border-t border-line pt-6">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong font-mono text-xs text-signal">
+                <span className="icon-ring inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong font-mono text-xs text-signal">
                   {c.initials}
                 </span>
                 <span>

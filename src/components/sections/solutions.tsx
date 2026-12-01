@@ -29,7 +29,7 @@ export function Solutions({ t }: { t: Messages }) {
           intro={t.solutions.intro}
         />
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
+        <div className="stagger mt-16 grid gap-6 lg:grid-cols-2">
           {t.solutions.items.map((s, i) => {
             const { Icon, color } = worlds[i];
             return (
@@ -60,7 +60,7 @@ export function Solutions({ t }: { t: Messages }) {
                     {s.points.map((p) => (
                       <li
                         key={p}
-                        className="rounded-btn border border-line px-3 py-1.5 text-sm text-muted"
+                        className="rounded-btn border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:border-line-strong hover:text-fg"
                       >
                         {p}
                       </li>
@@ -79,14 +79,14 @@ export function Solutions({ t }: { t: Messages }) {
         {/* Platform modules as three stops along one flight path. */}
         <ol
           id="platform"
-          className="mt-20 grid gap-10 border-t border-line-strong sm:grid-cols-3 sm:gap-8"
+          className="stagger mt-20 grid gap-10 border-t border-line-strong sm:grid-cols-3 sm:gap-8"
         >
           {t.solutions.modules.map((m, i) => {
             const Icon = moduleIcons[i];
             return (
-              <li key={i} className="reveal relative pt-8">
+              <li key={i} className="stop reveal relative pt-8">
                 <span
-                  className="absolute -top-[5px] left-0 h-[9px] w-[9px] rounded-full bg-signal"
+                  className="stop-dot absolute -top-[5px] left-0 h-[9px] w-[9px] rounded-full bg-signal"
                   aria-hidden="true"
                 />
                 <div className="flex items-center gap-3">

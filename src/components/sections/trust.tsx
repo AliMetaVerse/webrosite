@@ -1,3 +1,4 @@
+import { CountUp } from "../motion";
 import type { Messages } from "@/lib/messages/en";
 
 // Telemetry strip: four readouts under the hero.
@@ -9,11 +10,11 @@ export function Trust({ t }: { t: Messages }) {
           <span>00</span>
           {t.trust.tagline}
         </p>
-        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+        <dl className="stagger mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
           {t.trust.stats.map((s) => (
-            <div key={s.label} className="border-l border-line-strong pl-5">
+            <div key={s.label} className="reveal border-l border-line-strong pl-5">
               <dd className="font-display text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
-                {s.value}
+                <CountUp value={s.value} />
               </dd>
               <dt className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-faint">
                 {s.label}

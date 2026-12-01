@@ -11,7 +11,7 @@ export function Hero({ t }: { t: Messages }) {
 
       <div className="container-x relative flex flex-col items-center pt-32 text-center sm:pt-40">
         <p className="rise inline-flex items-center gap-2 rounded-btn border border-line-strong px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-signal">
-          <SparklesIcon className="text-sm" />
+          <SparklesIcon className="twinkle text-sm" />
           {t.hero.badge}
         </p>
 
