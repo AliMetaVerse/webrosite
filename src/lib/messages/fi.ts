@@ -27,6 +27,10 @@ export const fi: Messages = {
     night: "Yöpuoli",
     day: "Päiväpuoli",
   },
+  widget: {
+    title: "Anna palautetta",
+    close: "Sulje kysely",
+  },
   hero: {
     core: "Kysely & raportointi",
     modules: "Alustan moduulit",

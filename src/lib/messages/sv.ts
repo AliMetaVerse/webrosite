@@ -27,6 +27,10 @@ export const sv: Messages = {
     night: "Nattsida",
     day: "Dagsida",
   },
+  widget: {
+    title: "Ge din feedback",
+    close: "Stäng enkäten",
+  },
   hero: {
     core: "Enkät & rapportering",
     modules: "Plattformens moduler",

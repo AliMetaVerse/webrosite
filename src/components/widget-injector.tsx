@@ -48,6 +48,46 @@ function styleFrame(frame: HTMLIFrameElement, sides: number[]) {
   }
 }
 
+// Survey popup snippets ship with English chrome around the survey: a heading,
+// plus accessible names on the dialog, the frame and the close button. On a
+// translated page those are swapped for the page's language. Only the stock
+// English wording is replaced, so a custom heading typed into a snippet is left
+// alone. It matches on the wording rather than on class names, because snippets
+// differ and many build their popup from a script.
+const STOCK_TITLE = "share your feedback";
+const STOCK_CLOSE = "close survey";
+const LABEL_ATTRS = ["aria-label", "title", "alt"];
+
+function localizeSnippet(node: Node, title: string, closeLabel: string) {
+  const translate = (value: string | null) => {
+    const stock = value?.trim().toLowerCase();
+    if (stock === STOCK_TITLE) return title;
+    if (stock === STOCK_CLOSE) return closeLabel;
+    return null;
+  };
+  const fixText = (text: Node) => {
+    const next = translate(text.nodeValue);
+    if (next && text.nodeValue !== next) text.nodeValue = next;
+  };
+  const fixAttrs = (el: Element) => {
+    for (const attr of LABEL_ATTRS) {
+      const next = translate(el.getAttribute(attr));
+      if (next) el.setAttribute(attr, next);
+    }
+  };
+
+  if (node.nodeType === Node.TEXT_NODE) return fixText(node);
+  if (!(node instanceof Element)) return;
+  fixAttrs(node);
+  node.querySelectorAll("[aria-label], [title], [alt]").forEach(fixAttrs);
+  const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const parent = walker.currentNode.parentElement;
+    if (parent && /^(SCRIPT|STYLE|TEXTAREA)$/.test(parent.tagName)) continue;
+    fixText(walker.currentNode);
+  }
+}
+
 // Injects the selected snippet's raw HTML + scripts into the page.
 //
 // The `widgets` prop is the build-time config (data/widgets.json). A
@@ -58,7 +98,16 @@ function styleFrame(frame: HTMLIFrameElement, sides: number[]) {
 // arrive via innerHTML. Third-party survey/chat embeds rely on their scripts
 // running, so we append a wrapper and then replace every <script> inside it with
 // a freshly-created one, which the browser does execute.
-export function WidgetInjector({ widgets }: { widgets: Widget[] }) {
+export function WidgetInjector({
+  widgets,
+  title,
+  closeLabel,
+}: {
+  widgets: Widget[];
+  // The popup heading and close-button label in the page's language.
+  title: string;
+  closeLabel: string;
+}) {
   const [active, setActive] = useState<Widget[]>(widgets);
   const [disabled, setDisabled] = useState(false);
   // Every survey frame the live snippet has produced, and the current spacing
@@ -107,6 +156,7 @@ export function WidgetInjector({ widgets }: { widgets: Widget[] }) {
     const wrapper = document.createElement("div");
     wrapper.dataset.widgetId = id;
     wrapper.innerHTML = code;
+    localizeSnippet(wrapper, title, closeLabel);
     // Hides scrollbars on the snippet's own containers too (see globals.css);
     // the bar is not always the frame's.
     if (!scroll) wrapper.classList.add("wbpl-no-scrollbar");
@@ -136,8 +186,17 @@ export function WidgetInjector({ widgets }: { widgets: Widget[] }) {
     const observer = new MutationObserver((records) => {
       for (const record of records) {
         for (const node of Array.from(record.addedNodes)) {
+          // Text a script writes into the popup after it is on the page.
+          if (node.nodeType === Node.TEXT_NODE) {
+            const host = node.parentElement;
+            if (host && !host.closest(NOT_SNIPPET)) {
+              localizeSnippet(node, title, closeLabel);
+            }
+            continue;
+          }
           if (!(node instanceof HTMLElement) || node === wrapper) continue;
           if (node.matches(NOT_SNIPPET) || node.closest(NOT_SNIPPET)) continue;
+          localizeSnippet(node, title, closeLabel);
           if (record.target === document.body && node.tagName !== "SCRIPT") {
             extras.push(node);
             if (!scroll) node.classList.add("wbpl-no-scrollbar");
@@ -195,7 +254,7 @@ export function WidgetInjector({ widgets }: { widgets: Widget[] }) {
       extras.forEach((el) => el.remove());
       frames.clear();
     };
-  }, [id, code, scroll]);
+  }, [id, code, scroll, title, closeLabel]);
 
   // Spacing is applied in place, so dragging a slider never reloads the survey.
   // Runs after the injection effect above, and again on every slider change.

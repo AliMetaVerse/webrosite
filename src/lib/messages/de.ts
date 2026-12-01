@@ -27,6 +27,10 @@ export const de: Messages = {
     night: "Nachtseite",
     day: "Tagseite",
   },
+  widget: {
+    title: "Teilen Sie Ihr Feedback",
+    close: "Umfrage schließen",
+  },
   hero: {
     core: "Umfrage & Reporting",
     modules: "Plattform-Module",

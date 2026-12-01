@@ -77,7 +77,11 @@ export async function SiteShell({
         />
         <main className="flex-1">{children}</main>
         <Footer t={t} />
-        <WidgetInjector widgets={widgets} />
+        <WidgetInjector
+          widgets={widgets}
+          title={t.widget.title}
+          closeLabel={t.widget.close}
+        />
       </body>
     </html>
   );

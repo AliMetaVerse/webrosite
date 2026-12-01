@@ -25,6 +25,11 @@ export const en = {
     night: "Night side",
     day: "Day side",
   },
+  // The survey popup's own chrome (see localizeSnippet in widget-injector.tsx).
+  widget: {
+    title: "Share your feedback",
+    close: "Close survey",
+  },
   hero: {
     core: "Survey & Reporting",
     modules: "Platform modules",
